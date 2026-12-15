@@ -249,6 +249,15 @@ return {
 			{ "<leader>ql", desc = "Restore last session" },
 			{ "<leader>qd", desc = "Stop session recording" },
 
+			-- Rift (<leader>r)
+			{ "<leader>r", group = "Rift" },
+			{ "<leader>ri", desc = "Bind project to container" },
+			{ "<leader>rc", desc = "Connect" },
+			{ "<leader>rd", desc = "Disconnect" },
+			{ "<leader>rD", desc = "Disconnect and forget binding" },
+			{ "<leader>rh", desc = "Health check" },
+			{ "<leader>rl", desc = "Open log" },
+
 			-- Surround (mini.surround with classic-style mappings)
 			-- Normal mode: ys{motion}{char}, yss
 			-- Visual mode: S{char}
