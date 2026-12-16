@@ -133,10 +133,11 @@ local servers = {
 		},
 		settings = {
 			ty = {
-				diagnosticMode = "openFilesOnly",
+				diagnosticMode = "workspace",
 				showSyntaxErrors = true,
 				completions = {
 					autoImport = true,
+					completeFunctionParentheses = true,
 				},
 				configuration = {
 					rules = {
