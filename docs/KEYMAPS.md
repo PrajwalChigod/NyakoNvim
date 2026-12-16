@@ -332,6 +332,18 @@ Active only inside the MERGED pane of the `<leader>gm` 3-pane view (LOCAL/BASE/R
 | `[x` | Normal | Previous conflict |
 | `q` | Normal | Close diffview |
 
+## Rift (container LSP)
+Runs language servers inside the project's Docker container. Bind once with `<leader>ri`; after that rift connects automatically on startup.
+
+| Key | Mode | Description |
+|-----|------|-------------|
+| `<leader>ri` | Normal | Bind project to a container (`:RiftInit`) |
+| `<leader>rc` | Normal | Connect / resync servers (`:RiftConnect`) |
+| `<leader>rd` | Normal | Disconnect (`:RiftDisconnect`) |
+| `<leader>rD` | Normal | Disconnect and remove `.rift.json` and cached rift data (`:RiftCleanup`) |
+| `<leader>rh` | Normal | Health check (`:checkhealth rift rift.lsp`) |
+| `<leader>rl` | Normal | Open rift log |
+
 ## Debug (DAP)
 
 | Key | Mode | Description |
