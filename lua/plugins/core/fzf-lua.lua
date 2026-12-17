@@ -3,6 +3,16 @@ local MAX_FILE_SIZE = 1024 * 1024
 
 return {
 	"ibhagwan/fzf-lua",
+	-- Route vim.ui.select through fzf-lua. In 0.13 that also covers z=,
+	-- :recover, :tselect and :browse oldfiles. The stub loads fzf-lua on the
+	-- first select, registers it (replacing the stub), then forwards the call.
+	init = function()
+		vim.ui.select = function(...)
+			require("lazy").load({ plugins = { "fzf-lua" } })
+			require("fzf-lua").register_ui_select()
+			return vim.ui.select(...)
+		end
+	end,
 	keys = {
 		-- Find (by name/location)
 		{

@@ -1,5 +1,22 @@
 local M = {}
 
+-- One definition of "large file", shared by autocmds.lua (whitespace strip,
+-- cursor restore, conflict detection, open warning) and utils/treesitter.lua.
+M.LARGE_FILE_BYTES = 512 * 1024
+M.LARGE_FILE_LINES = 10000
+
+function M.is_large_buffer(bufnr)
+	bufnr = (bufnr == nil or bufnr == 0) and vim.api.nvim_get_current_buf() or bufnr
+	local name = vim.api.nvim_buf_get_name(bufnr)
+	if name ~= "" then
+		local stats = vim.uv.fs_stat(name)
+		if stats and stats.size > M.LARGE_FILE_BYTES then
+			return true
+		end
+	end
+	return vim.api.nvim_buf_line_count(bufnr) > M.LARGE_FILE_LINES
+end
+
 M.DEFAULT_COLORSCHEME = "catppuccin-espresso"
 local DEFAULT_COLORSCHEME = M.DEFAULT_COLORSCHEME
 

@@ -95,10 +95,10 @@ end
 
 vim.keymap.set("n", "]]", function()
 	jump_heading(true)
-end, { buffer = true, desc = "Next heading" })
+end, { buf = 0, desc = "Next heading" })
 
 vim.keymap.set("n", "[[", function()
 	jump_heading(false)
-end, { buffer = true, desc = "Previous heading" })
+end, { buf = 0, desc = "Previous heading" })
 
-vim.keymap.set("n", "<localleader>rh", pick_heading, { buffer = true, desc = "Jump to heading" })
+vim.keymap.set("n", "<localleader>rh", pick_heading, { buf = 0, desc = "Jump to heading" })

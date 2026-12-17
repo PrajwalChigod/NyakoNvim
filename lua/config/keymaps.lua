@@ -10,8 +10,14 @@ keymap("i", "jj", "<Esc>", { desc = "Exit insert mode" })
 
 
 
--- Clear highlights and return to normal mode with Esc
-keymap("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
+-- Clear highlights and return to normal mode with Esc.
+-- In normal mode it also clears 0.13 multicursors: their built-in clear key is
+-- <C-l>, which is taken by split/Rex navigation below.
+local multicursor_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+keymap("n", "<Esc>", function()
+	vim.cmd("nohlsearch")
+	vim.api.nvim_buf_clear_namespace(0, multicursor_ns, 0, -1)
+end, { desc = "Clear search highlights and multicursors" })
 keymap("i", "<Esc>", "<Esc><cmd>nohlsearch<CR>", { desc = "Exit insert mode and clear highlights" })
 keymap("v", "<Esc>", "<Esc><cmd>nohlsearch<CR>", { desc = "Exit visual mode and clear highlights" })
 
@@ -32,7 +38,7 @@ keymap("n", "<leader>ce", function()
 end, { desc = "Edit Neovim config" })
 
 -- Sync plugins. (lazy.nvim can't re-source the config in a running session;
--- restart Neovim to pick up config changes.)
+-- use ZR / :restart to pick up config changes with your windows kept.)
 keymap("n", "<leader>cr", function()
 	if vim.bo.modified then
 		vim.cmd("write")
@@ -95,10 +101,7 @@ keymap("n", "n", "nzzzv", { desc = "Next search result" })
 keymap("n", "N", "Nzzzv", { desc = "Previous search result" })
 
 -- Disable f/F/t/T motions (using Flash.nvim instead)
-keymap("n", "f", "<nop>", { desc = "Disabled (use Flash 's' instead)" })
-keymap("n", "F", "<nop>", { desc = "Disabled (use Flash 's' instead)" })
-keymap("n", "t", "<nop>", { desc = "Disabled (use Flash 's' instead)" })
-keymap("n", "T", "<nop>", { desc = "Disabled (use Flash 's' instead)" })
+keymap("n", { "f", "F", "t", "T" }, "<nop>", { desc = "Disabled (use Flash 's' instead)" })
 keymap("n", ",", "<nop>", { desc = "Disabled (using ; as localleader)" })
 
 -- ===============================================
@@ -183,18 +186,17 @@ end, { desc = "Rename current tab" })
 -- Terminal mode escape
 keymap("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
--- Disable Q key (ex mode)
-keymap("n", "Q", "<nop>")
-
 -- ===============================================
 -- FOLD OPERATIONS (Restrict to essential only)
 -- ===============================================
 -- Keep: za (toggle), zA (toggle recursive), zd (delete), zD (delete recursive)
 -- Disable all other fold commands
-local fold_cmds = { "zc", "zC", "zo", "zO", "zm", "zM", "zr", "zR", "zv", "zx", "zX", "zf", "zE", "zi", "zn", "zN", "zj", "zk" }
-for _, cmd in ipairs(fold_cmds) do
-	keymap("n", cmd, "<nop>", { desc = "Disabled fold command" })
-end
+keymap(
+	"n",
+	{ "zc", "zC", "zo", "zO", "zm", "zM", "zr", "zR", "zv", "zx", "zX", "zf", "zE", "zi", "zn", "zN", "zj", "zk" },
+	"<nop>",
+	{ desc = "Disabled fold command" }
+)
 
 -- ===============================================
 -- LOAD CUSTOM KEYMAPS

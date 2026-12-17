@@ -193,7 +193,7 @@ return {
 			{ "<leader>pk", desc = "Open in top split" },
 			{ "<leader>pl", desc = "Open in right split" },
 			{ "<leader>pa", desc = "Add project" },
-			{ "<leader>pr", desc = "Remove project" },
+			{ "<leader>pr", desc = "Open projects (ctrl-x to delete)" },
 
 			-- Tabs (<leader>t)
 			{ "<leader>t", group = "Tabs" },
@@ -254,7 +254,7 @@ return {
 			{ "<leader>ri", desc = "Bind project to container" },
 			{ "<leader>rc", desc = "Connect" },
 			{ "<leader>rd", desc = "Disconnect" },
-			{ "<leader>rD", desc = "Disconnect and forget binding" },
+			{ "<leader>rD", desc = "Clean up rift for this project" },
 			{ "<leader>rh", desc = "Health check" },
 			{ "<leader>rl", desc = "Open log" },
 

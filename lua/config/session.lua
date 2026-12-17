@@ -170,7 +170,10 @@ function M.setup()
 		callback = M.save,
 	})
 
-	if not is_directory_launch() then
+	-- `:restart` / ZR (0.13) restores its own session; don't load ours (or
+	-- open Fyler) on top of it. `:restart!` skips that restore, so "restart!"
+	-- still goes through the normal directory-launch path.
+	if vim.v.startreason == "restart" or not is_directory_launch() then
 		return
 	end
 

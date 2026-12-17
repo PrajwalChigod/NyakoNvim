@@ -63,8 +63,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			vim.tbl_extend("force", opts, { desc = "LSP Signature Help" })
 		)
 
-		vim.bo[bufnr].omnifunc = "v:lua.vim.lsp.omnifunc"
-
 		local client = vim.lsp.get_client_by_id(event.data.client_id)
 		if client and client:supports_method("textDocument/inlayHint") then
 			vim.keymap.set("n", "gi", function()
@@ -78,20 +76,20 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 			vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
 				group = highlight_group,
-				buffer = bufnr,
+				buf = bufnr,
 				callback = vim.lsp.buf.document_highlight,
 			})
 
 			vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI", "BufLeave" }, {
 				group = highlight_group,
-				buffer = bufnr,
+				buf = bufnr,
 				callback = vim.lsp.buf.clear_references,
 			})
 
 			-- Clean up the buffer-local augroup when the client detaches
 			vim.api.nvim_create_autocmd("LspDetach", {
 				group = vim.api.nvim_create_augroup("lsp-document-highlight-detach-" .. bufnr, { clear = true }),
-				buffer = bufnr,
+				buf = bufnr,
 				callback = function(detach_event)
 					if detach_event.data.client_id == event.data.client_id then
 						pcall(vim.api.nvim_del_augroup_by_id, highlight_group)
@@ -112,7 +110,10 @@ local servers = {
 				runtime = { version = "LuaJIT" },
 				diagnostics = { globals = { "vim" } },
 				workspace = {
-					library = vim.api.nvim_get_runtime_file("", true),
+					-- Neovim's runtime (vim.*) plus lua_ls's bundled libuv types (vim.uv).
+					-- nvim_get_runtime_file("", true) ran at startup and, with lazy-loaded
+					-- plugins not yet on the rtp, only picked up lazy/catppuccin/treesitter.
+					library = { vim.env.VIMRUNTIME, "${3rd}/luv/library" },
 					checkThirdParty = false,
 				},
 				telemetry = { enable = false },

@@ -5,7 +5,7 @@
 | Key | Mode | Description |
 |-----|------|-------------|
 | `jj` | Insert | Exit insert mode |
-| `<Esc>` | Normal/Insert/Visual | Clear search highlights (also exit mode if in insert/visual) |
+| `<Esc>` | Normal/Insert/Visual | Clear search highlights (also exit mode if in insert/visual; in normal mode also clears multicursors) |
 | `gg` | Normal | Go to top of file |
 | `gG` | Normal | Go to end of file |
 | `<C-h/j/k/l>` | Normal | Navigate between splits |
@@ -13,6 +13,18 @@
 | `<C-u>` | Normal | Page up (centered) |
 | `n` / `N` | Normal | Next/Previous search (centered) |
 | `J` | Normal | Join lines (keep cursor position) |
+
+## Multicursor (built-in, Neovim 0.13)
+
+| Key | Mode | Description |
+|-----|------|-------------|
+| `Q` | Normal | Toggle a cursor at the current position |
+| `Q` | Visual | Place a cursor on each selected line |
+| `zq{motion}` | Normal/Visual | Place cursors at every target of a motion (e.g. `zq*`, `zqgn`) |
+| `gQ` | Normal | Restore the previous cursors |
+| `q=` | Normal | Toggle follow mode (motions replay at every cursor) |
+| `<C-LeftMouse>` | Normal | Toggle a cursor at the click position |
+| `<Esc>` | Normal | Clear all cursors (built-in `<C-l>` is used for navigation) |
 
 ## Insert Mode Operations
 
@@ -281,7 +293,9 @@
 | `ac/ic` | Visual/Operator | Around/Inside class |
 | `ap/ip` | Visual/Operator | Around/Inside parameter |
 | `ab/ib` | Visual/Operator | Around/Inside block |
-| `al/il` | Visual/Operator | Around/Inside loop |
+| `aL/iL` | Visual/Operator | Around/Inside loop |
+| `al` | Visual/Operator | Whole buffer (built-in) |
+| `il` | Visual/Operator | Current line without surrounding whitespace (built-in) |
 | `aa/ia` | Visual/Operator | Around/Inside attribute |
 
 ### Movement

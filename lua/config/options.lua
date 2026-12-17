@@ -35,9 +35,13 @@ vim.g.maplocalleader = ";"
 vim.g.loaded_python3_provider = 0
 vim.g.loaded_python_provider = 0
 
--- Disable netrw (use Fyler instead)
+-- Disable netrw and Neovim 0.13's built-in "dir" browser (use Fyler instead).
+-- Fyler hijacks directory buffers itself; leaving "dir" on makes both handle
+-- every directory edit, and `nvim <dir>` would render the built-in listing
+-- before session.lua swaps in Fyler.
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
+vim.g.loaded_nvim_dir_plugin = 1
 
 -- Search
 opt.ignorecase = true
@@ -56,7 +60,6 @@ opt.smartindent = true
 -- UI
 opt.termguicolors = true
 opt.signcolumn = "yes"
-opt.wrap = false
 opt.scrolloff = 4
 opt.sidescrolloff = 8
 opt.cursorline = false -- Disable for large projects (reduces redraws)

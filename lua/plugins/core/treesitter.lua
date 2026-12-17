@@ -22,8 +22,9 @@ local textobject_keys = {
 	{ "ip", textobject_fn("nvim-treesitter-textobjects.select", "select_textobject", "@parameter.inner", "textobjects"), mode = { "x", "o" }, desc = "Select parameter inner" },
 	{ "ab", textobject_fn("nvim-treesitter-textobjects.select", "select_textobject", "@block.outer", "textobjects"), mode = { "x", "o" }, desc = "Select block outer" },
 	{ "ib", textobject_fn("nvim-treesitter-textobjects.select", "select_textobject", "@block.inner", "textobjects"), mode = { "x", "o" }, desc = "Select block inner" },
-	{ "al", textobject_fn("nvim-treesitter-textobjects.select", "select_textobject", "@loop.outer", "textobjects"), mode = { "x", "o" }, desc = "Select loop outer" },
-	{ "il", textobject_fn("nvim-treesitter-textobjects.select", "select_textobject", "@loop.inner", "textobjects"), mode = { "x", "o" }, desc = "Select loop inner" },
+	-- aL/iL, not al/il: those are Neovim 0.13's built-in whole-buffer / current-line objects.
+	{ "aL", textobject_fn("nvim-treesitter-textobjects.select", "select_textobject", "@loop.outer", "textobjects"), mode = { "x", "o" }, desc = "Select loop outer" },
+	{ "iL", textobject_fn("nvim-treesitter-textobjects.select", "select_textobject", "@loop.inner", "textobjects"), mode = { "x", "o" }, desc = "Select loop inner" },
 	{ "aa", textobject_fn("nvim-treesitter-textobjects.select", "select_textobject", "@attribute.outer", "textobjects"), mode = { "x", "o" }, desc = "Select attribute outer" },
 	{ "ia", textobject_fn("nvim-treesitter-textobjects.select", "select_textobject", "@attribute.inner", "textobjects"), mode = { "x", "o" }, desc = "Select attribute inner" },
 	{ "]f", textobject_fn("nvim-treesitter-textobjects.move", "goto_next_start", "@function.outer", "textobjects"), mode = { "n", "x", "o" }, desc = "Next function start" },

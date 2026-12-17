@@ -2,7 +2,7 @@ return {
 	{
 		"saghen/blink.cmp",
 		event = "InsertEnter",
-		version = "v0.*",
+		version = "1.*",
 		opts = {
 			fuzzy = {
 				implementation = "rust",

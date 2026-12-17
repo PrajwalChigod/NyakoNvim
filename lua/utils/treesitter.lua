@@ -1,16 +1,7 @@
 local M = {}
 
-function M.is_large_file(bufnr)
-	local name = vim.api.nvim_buf_get_name(bufnr)
-	if name ~= "" then
-		local ok, stats = pcall(vim.uv.fs_stat, name)
-		if ok and stats and stats.size > 50 * 1024 then
-			return true
-		end
-	end
-
-	return vim.api.nvim_buf_line_count(bufnr) > 5000
-end
+-- Shared threshold; see utils/init.lua.
+M.is_large_file = require("utils").is_large_buffer
 
 function M.start(opts)
 	local bufnr = vim.api.nvim_get_current_buf()

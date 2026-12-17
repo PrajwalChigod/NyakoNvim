@@ -152,7 +152,7 @@ return {
 			pattern = "term://*toggleterm#*",
 			group = vim.api.nvim_create_augroup("ToggleTermWindowNav", { clear = true }),
 			callback = function(args)
-				local map_opts = { buffer = args.buf, silent = true }
+				local map_opts = { buf = args.buf, silent = true }
 				vim.keymap.set("t", "<C-h>", [[<Cmd>wincmd h<CR>]], map_opts)
 				vim.keymap.set("t", "<C-j>", [[<Cmd>wincmd j<CR>]], map_opts)
 				vim.keymap.set("t", "<C-k>", [[<Cmd>wincmd k<CR>]], map_opts)
